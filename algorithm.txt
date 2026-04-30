@@ -1,0 +1,55 @@
+Phase 1 — Input Collection
+
+User enters monthly income (the budget/capacity W)
+For each expense, user provides: name, cost, priority (1–10), category (Need/Want)
+Each input is validated — name non-empty, cost > 0, priority between 1–10
+
+
+Phase 2 — Knapsack Core (knapsack function)
+Step 1 — Build the DP table
+
+Create a 2D table dp[n+1][W+1], initialized to 0
+dp[i][w] = maximum priority achievable using the first i expenses within budget w
+
+Step 2 — Fill the table (bottom-up)
+For each expense i from 1 to n, and each budget w from 0 to W:
+Option A (skip): dp[i][w] = dp[i-1][w]
+Option B (take):  dp[i][w] = dp[i-1][w - cost[i]] + priority[i]  ← only if cost[i] ≤ w
+
+Pick whichever is greater.
+Step 3 — Backtrack to find selected items
+
+Start from dp[n][W]
+Walk backwards: if dp[i][w] ≠ dp[i-1][w], item i was selected → record it, subtract its cost from w
+Continue until i = 0
+
+Complexity: Time O(n × W), Space O(n × W)
+
+Phase 3 — Output & Visualisation
+
+Selected items = expenses the algorithm chose to include
+Excluded items = expenses that didn't fit or had lower priority
+Three charts rendered via Plotly:
+
+Pie chart — spending breakdown among selected items
+Bar chart — priority scores, colored by in/out status
+Gauge — budget utilisation percentage
+
+
+Category summary — totals split into Needs vs Wants
+
+
+Flow Summary
+User Input (income + expenses)
+        ↓
+  Validation check
+        ↓
+  Build dp[n+1][W+1] table
+        ↓
+  Fill table: skip vs take at each cell
+        ↓
+  Backtrack → selected indices
+        ↓
+  Compute: total spend, remaining, priority score
+        ↓
+  Display results + charts
